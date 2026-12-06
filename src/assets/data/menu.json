@@ -1,0 +1,760 @@
+{
+  "categories": [
+    {
+      "id": "momo",
+      "name": "Momo",
+      "image": "assets/images/categories/momo.jpg"
+    },
+    {
+      "id": "mains",
+      "name": "Rice & Curry",
+      "image": "assets/images/foods/dal-bhat-set.jpg"
+    },
+    {
+      "id": "noodles",
+      "name": "Noodles & Soup",
+      "image": "assets/images/foods/chowmein.jpg"
+    },
+    {
+      "id": "snacks",
+      "name": "Snacks",
+      "image": "assets/images/foods/sekuwa.jpg"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "image": "assets/images/categories/drinks.jpg"
+    },
+    {
+      "id": "sweets",
+      "name": "Sweets",
+      "image": "assets/images/categories/sweets.jpg"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "Steam Momo",
+      "description": "10 pieces of steamed momo with tomato achar. Choose veg, chicken or buff.",
+      "price": 180,
+      "category": "momo",
+      "image": "assets/images/categories/momo.jpg",
+      "veg": false,
+      "spicy": 1,
+      "popular": true,
+      "rating": 4.8,
+      "prepTime": 20,
+      "ingredients": [
+        "Filling of your choice",
+        "Onion",
+        "Ginger",
+        "Garlic",
+        "Tomato achar"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 180,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 220,
+              "veg": false
+            },
+            {
+              "label": "Buff",
+              "price": 200,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Jhol Momo",
+      "description": "Steamed momo swimming in a warm sesame and tomato soup. Choose veg, chicken or buff.",
+      "price": 220,
+      "category": "momo",
+      "image": "assets/images/categories/momo.jpg",
+      "veg": false,
+      "spicy": 2,
+      "popular": true,
+      "rating": 4.9,
+      "prepTime": 25,
+      "ingredients": [
+        "Momo",
+        "Sesame",
+        "Tomato",
+        "Timur pepper",
+        "Coriander"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 220,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 260,
+              "veg": false
+            },
+            {
+              "label": "Buff",
+              "price": 240,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Fried Momo",
+      "description": "Crispy golden momo, great with the spicy dip. Choose veg, chicken or buff.",
+      "price": 200,
+      "category": "momo",
+      "image": "assets/images/categories/momo.jpg",
+      "veg": false,
+      "spicy": 1,
+      "popular": false,
+      "rating": 4.6,
+      "prepTime": 22,
+      "ingredients": [
+        "Chicken",
+        "Wheat wrapper",
+        "Chilli dip"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 200,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 240,
+              "veg": false
+            },
+            {
+              "label": "Buff",
+              "price": 220,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "C-Momo",
+      "description": "Steamed momo tossed in a hot chilli-garlic sauce with onion and capsicum. Choose veg, chicken or buff.",
+      "price": 230,
+      "category": "momo",
+      "image": "assets/images/categories/momo.jpg",
+      "veg": false,
+      "spicy": 3,
+      "popular": false,
+      "rating": 4.7,
+      "prepTime": 25,
+      "ingredients": [
+        "Momo",
+        "Chilli sauce",
+        "Garlic",
+        "Onion",
+        "Capsicum"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 230,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 270,
+              "veg": false
+            },
+            {
+              "label": "Buff",
+              "price": 250,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Dal Bhat Set",
+      "description": "Rice, lentil soup, seasonal veg curry, pickle and papad. Free refill on dal. Choose rice or dhido.",
+      "price": 350,
+      "category": "mains",
+      "image": "assets/images/foods/dal-bhat-set.jpg",
+      "veg": true,
+      "spicy": 1,
+      "popular": true,
+      "rating": 4.8,
+      "prepTime": 25,
+      "ingredients": [
+        "Basmati rice",
+        "Lentil soup",
+        "Seasonal veg curry",
+        "Pickle",
+        "Papad"
+      ],
+      "optionGroups": [
+        {
+          "name": "Served with",
+          "options": [
+            {
+              "label": "Rice",
+              "price": 350
+            },
+            {
+              "label": "Dhido",
+              "price": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Thakali Khana Set",
+      "description": "Traditional Thakali set with dal, gundruk, saag, tomato achar and ghee. Choose veg, chicken, fish or mutton, with rice or dhido.",
+      "price": 400,
+      "category": "mains",
+      "image": "assets/images/foods/dal-bhat-set.jpg",
+      "veg": false,
+      "spicy": 1,
+      "popular": true,
+      "rating": 4.9,
+      "prepTime": 30,
+      "ingredients": [
+        "Rice or dhido",
+        "Dal",
+        "Gundruk",
+        "Saag",
+        "Tomato achar",
+        "Ghee"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 400,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 520,
+              "veg": false
+            },
+            {
+              "label": "Fish",
+              "price": 520,
+              "veg": false
+            },
+            {
+              "label": "Mutton",
+              "price": 600,
+              "veg": false
+            }
+          ]
+        },
+        {
+          "name": "Served with",
+          "options": [
+            {
+              "label": "Rice",
+              "price": 0
+            },
+            {
+              "label": "Dhido",
+              "price": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Curry with Rice",
+      "description": "Home style curry with steamed rice. Choose chicken, buff, fish or mutton.",
+      "price": 360,
+      "category": "mains",
+      "image": "assets/images/foods/dal-bhat-set.jpg",
+      "veg": false,
+      "spicy": 2,
+      "popular": false,
+      "rating": 4.5,
+      "prepTime": 25,
+      "ingredients": [
+        "Chicken",
+        "Onion",
+        "Tomato",
+        "Spices",
+        "Steamed rice"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your curry",
+          "options": [
+            {
+              "label": "Buff",
+              "price": 360,
+              "veg": false
+            },
+            {
+              "label": "Chicken",
+              "price": 380,
+              "veg": false
+            },
+            {
+              "label": "Fish",
+              "price": 400,
+              "veg": false
+            },
+            {
+              "label": "Mutton",
+              "price": 480,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Thukpa",
+      "description": "Warm Himalayan noodle soup with vegetables and spring onion. Choose veg, chicken or egg.",
+      "price": 230,
+      "category": "noodles",
+      "image": "assets/images/foods/chowmein.jpg",
+      "veg": false,
+      "spicy": 1,
+      "popular": true,
+      "rating": 4.7,
+      "prepTime": 20,
+      "ingredients": [
+        "Noodles",
+        "Vegetables",
+        "Ginger",
+        "Spring onion",
+        "Chilli"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 230,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 280,
+              "veg": false
+            },
+            {
+              "label": "Egg",
+              "price": 250,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Chowmein",
+      "description": "Stir fried noodles with crunchy veggies. Choose veg, egg, chicken or buff.",
+      "price": 190,
+      "category": "noodles",
+      "image": "assets/images/foods/chowmein.jpg",
+      "veg": false,
+      "spicy": 1,
+      "popular": false,
+      "rating": 4.5,
+      "prepTime": 18,
+      "ingredients": [
+        "Noodles",
+        "Cabbage",
+        "Carrot",
+        "Capsicum",
+        "Protein of your choice"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Veg",
+              "price": 190,
+              "veg": true
+            },
+            {
+              "label": "Egg",
+              "price": 210,
+              "veg": false
+            },
+            {
+              "label": "Chicken",
+              "price": 230,
+              "veg": false
+            },
+            {
+              "label": "Buff",
+              "price": 220,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Chatpate",
+      "description": "Tangy puffed rice or Wai Wai, onion, tomato, peanuts and lemon. Choose plain or with chicken.",
+      "price": 120,
+      "category": "snacks",
+      "image": "assets/images/foods/sekuwa.jpg",
+      "veg": true,
+      "spicy": 2,
+      "popular": false,
+      "rating": 4.6,
+      "prepTime": 10,
+      "ingredients": [
+        "Puffed rice",
+        "Onion",
+        "Tomato",
+        "Peanuts",
+        "Lemon"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your type",
+          "options": [
+            {
+              "label": "Wai Wai",
+              "price": 120,
+              "veg": true
+            },
+            {
+              "label": "Chicken",
+              "price": 160,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Sekuwa",
+      "description": "Charcoal grilled meat with Nepali spices. Choose chicken, buff, pork or mutton.",
+      "price": 250,
+      "category": "snacks",
+      "image": "assets/images/foods/sekuwa.jpg",
+      "veg": false,
+      "spicy": 2,
+      "popular": true,
+      "rating": 4.8,
+      "prepTime": 25,
+      "ingredients": [
+        "Meat of your choice",
+        "Timur",
+        "Garlic",
+        "Ginger",
+        "Mustard oil"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your meat",
+          "options": [
+            {
+              "label": "Chicken",
+              "price": 250,
+              "veg": false
+            },
+            {
+              "label": "Buff",
+              "price": 250,
+              "veg": false
+            },
+            {
+              "label": "Pork",
+              "price": 250,
+              "veg": false
+            },
+            {
+              "label": "Mutton",
+              "price": 300,
+              "veg": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "French Fries",
+      "description": "Crispy fries with salt and a ketchup dip. Regular or large.",
+      "price": 150,
+      "category": "snacks",
+      "image": "assets/images/foods/sekuwa.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "rating": 4.3,
+      "prepTime": 12,
+      "ingredients": [
+        "Potato",
+        "Salt",
+        "Oil"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your size",
+          "options": [
+            {
+              "label": "Regular",
+              "price": 150
+            },
+            {
+              "label": "Large",
+              "price": 220
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Masala Tea",
+      "description": "Milk tea with ginger, cardamom and a pinch of masala.",
+      "price": 40,
+      "category": "drinks",
+      "image": "assets/images/categories/drinks.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": true,
+      "rating": 4.8,
+      "prepTime": 8,
+      "ingredients": [
+        "Tea leaves",
+        "Milk",
+        "Ginger",
+        "Cardamom"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your tea",
+          "options": [
+            {
+              "label": "Masala Tea",
+              "price": 60
+            },
+            {
+              "label": "Black Tea",
+              "price": 40
+            },
+            {
+              "label": "Milk Tea",
+              "price": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Lassi",
+      "description": "Thick chilled yogurt drink. Choose sweet, salted or mango.",
+      "price": 120,
+      "category": "drinks",
+      "image": "assets/images/categories/drinks.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "rating": 4.6,
+      "prepTime": 5,
+      "ingredients": [
+        "Yogurt",
+        "Sugar",
+        "Dry fruits"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your flavour",
+          "options": [
+            {
+              "label": "Sweet",
+              "price": 130
+            },
+            {
+              "label": "Salted",
+              "price": 120
+            },
+            {
+              "label": "Mango",
+              "price": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Cold Coffee",
+      "description": "Chilled coffee blended with milk and ice cream.",
+      "price": 160,
+      "category": "drinks",
+      "image": "assets/images/categories/drinks.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "rating": 4.4,
+      "prepTime": 7,
+      "ingredients": [
+        "Coffee",
+        "Milk",
+        "Ice cream",
+        "Ice"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your size",
+          "options": [
+            {
+              "label": "Regular",
+              "price": 160
+            },
+            {
+              "label": "Large",
+              "price": 220
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Juju Dhau",
+      "description": "The king of curds from Bhaktapur, set in a clay pot.",
+      "price": 140,
+      "category": "sweets",
+      "image": "assets/images/categories/sweets.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": true,
+      "rating": 4.9,
+      "prepTime": 5,
+      "ingredients": [
+        "Buffalo milk curd",
+        "Sugar",
+        "Cardamom"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your size",
+          "options": [
+            {
+              "label": "Small",
+              "price": 140
+            },
+            {
+              "label": "Large",
+              "price": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Sel Roti",
+      "description": "Two rings of crispy rice bread, lightly sweet.",
+      "price": 80,
+      "category": "sweets",
+      "image": "assets/images/categories/sweets.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "rating": 4.5,
+      "prepTime": 15,
+      "ingredients": [
+        "Rice flour",
+        "Sugar",
+        "Ghee",
+        "Cardamom"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your quantity",
+          "options": [
+            {
+              "label": "2 pieces",
+              "price": 80
+            },
+            {
+              "label": "4 pieces",
+              "price": 150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Gulab Jamun",
+      "description": "2 warm milk dumplings in sugar syrup.",
+      "price": 120,
+      "category": "sweets",
+      "image": "assets/images/categories/sweets.jpg",
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "rating": 4.4,
+      "prepTime": 8,
+      "ingredients": [
+        "Milk solids",
+        "Sugar syrup",
+        "Cardamom"
+      ],
+      "optionGroups": [
+        {
+          "name": "Choose your quantity",
+          "options": [
+            {
+              "label": "2 pieces",
+              "price": 120
+            },
+            {
+              "label": "4 pieces",
+              "price": 220
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

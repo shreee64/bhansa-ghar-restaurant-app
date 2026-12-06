@@ -1,0 +1,18 @@
+FOOD PHOTOS
+===========
+All the dish photos live in this folder (and in ../categories and ../hero).
+They are saved here by:   npm run download-images
+
+food-images.json and menu.json point to them, for example
+   "Steam Momo": "assets/images/foods/steam-momo.jpg"
+
+Want your own photo for a dish? Copy it here and change the path of that
+dish in src/assets/data/food-images.json.
+
+If a photo is missing, the app shows a coloured tile, so nothing breaks.
+
+Tips
+  - Make the photos about 800px wide, so the app stays fast.
+    On a Mac you can do this in Terminal, inside this folder:
+        sips -Z 800 *.jpg
+  - Keep each photo under about 150 KB.
