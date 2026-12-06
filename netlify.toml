@@ -1,0 +1,20 @@
+# settings for deploying on Netlify
+[build]
+  command = "npm run build"
+  publish = "dist/restaurant-app"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# the app has its own routes (/menu, /cart...), so every url should open index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# the service worker file must never be cached, or updates won't reach people
+[[headers]]
+  for = "/ngsw.json"
+  [headers.values]
+    Cache-Control = "no-cache"
