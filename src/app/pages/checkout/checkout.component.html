@@ -1,0 +1,122 @@
+<div class="container">
+  <h1 class="page-title">Checkout</h1>
+
+  <form [formGroup]="form" (ngSubmit)="placeOrder()" class="checkout-layout" novalidate>
+    <div class="form-side">
+
+      <!-- 1. delivery or pickup, and when -->
+      <section class="block">
+        <h2>How do you want your order?</h2>
+        <p-selectButton [options]="typeOptions" formControlName="orderType" optionLabel="label"
+                        optionValue="value" styleClass="type-toggle"></p-selectButton>
+
+        <p *ngIf="orderType === 'delivery'" class="hint">
+          <i class="pi pi-truck"></i> Delivery is Rs 100, free if your food is Rs 1,500 or more.
+        </p>
+        <p *ngIf="orderType === 'pickup'" class="hint">
+          <i class="pi pi-map-marker"></i> Collect it from Bhansa Ghar, Thamel, Kathmandu. Pickup is free.
+        </p>
+
+        <div class="field spaced">
+          <label for="slot">{{ orderType === 'delivery' ? 'Delivery time' : 'Pickup time' }}</label>
+          <p-dropdown inputId="slot" [options]="timeSlots" formControlName="slot" styleClass="full" appendTo="body"></p-dropdown>
+        </div>
+      </section>
+
+      <!-- 2. customer details -->
+      <section class="block">
+        <h2>Your details</h2>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" pInputText formControlName="name" autocomplete="name" />
+          <small class="error" *ngIf="showError('name')">Please enter your name.</small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input id="phone" type="tel" inputmode="numeric" pInputText formControlName="phone"
+                 placeholder="98XXXXXXXX" autocomplete="tel" maxlength="10" />
+          <small class="error" *ngIf="showError('phone')">Enter a 10 digit number starting with 98 or 97.</small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="optional">(optional)</span></label>
+          <input id="email" type="email" pInputText formControlName="email" autocomplete="email" />
+          <small class="error" *ngIf="showError('email')">That email does not look right.</small>
+        </div>
+      </section>
+
+      <!-- 3. address, only for delivery -->
+      <section class="block" *ngIf="orderType === 'delivery'">
+        <h2>Delivery address</h2>
+
+        <div class="field">
+          <label for="city">City</label>
+          <p-dropdown inputId="city" [options]="cities" formControlName="city" styleClass="full" appendTo="body"></p-dropdown>
+        </div>
+
+        <div class="field">
+          <label for="area">Area or tole</label>
+          <input id="area" type="text" pInputText formControlName="area" placeholder="e.g. Baneshwor, Lazimpat, Jawalakhel" />
+          <small class="error" *ngIf="showError('area')">Please enter your area.</small>
+        </div>
+
+        <div class="field">
+          <label for="address">House number and landmark</label>
+          <input id="address" type="text" pInputText formControlName="address"
+                 placeholder="House no., street, near the temple..." autocomplete="street-address" />
+          <small class="error" *ngIf="showError('address')">Please enter your address (at least 5 letters).</small>
+        </div>
+      </section>
+
+      <!-- 4. payment -->
+      <section class="block">
+        <h2>Payment</h2>
+        <div class="pay-list">
+          <label *ngFor="let p of payments" class="pay-option" [class.selected]="form.value.payment === p.id" [for]="'pay-' + p.id">
+            <p-radioButton name="payment" [value]="p.id" formControlName="payment" [inputId]="'pay-' + p.id"></p-radioButton>
+            <span class="pay-text">
+              <strong>{{ p.label }}</strong>
+              <small>{{ p.note }}</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Anything we should know?</h2>
+        <textarea pInputTextarea formControlName="notes" rows="3" aria-label="Order notes"
+                  placeholder="Call when you arrive, ring the bell twice..."></textarea>
+
+        <label class="save-row" for="save">
+          <p-checkbox inputId="save" formControlName="saveDetails" [binary]="true"></p-checkbox>
+          <span>Remember my details for next time</span>
+        </label>
+      </section>
+    </div>
+
+    <!-- order review -->
+    <aside class="review block">
+      <h2>Your order</h2>
+      <ul class="review-list">
+        <li *ngFor="let item of items">
+          <span>
+            {{ item.quantity }} × {{ item.food.name }}
+            <small class="item-note" *ngIf="item.note">Note: {{ item.note }}</small>
+          </span>
+          <span>Rs {{ item.food.price * item.quantity | number }}</span>
+        </li>
+      </ul>
+
+      <p class="promo-line" *ngIf="promo"><i class="pi pi-tag"></i> {{ promo }}: {{ promoLabel }}</p>
+
+      <app-order-summary [subtotal]="totals.subtotal" [discount]="totals.discount" [promo]="promo"
+                         [vat]="totals.vat" [deliveryFee]="totals.deliveryFee" [total]="totals.total"></app-order-summary>
+
+      <button pButton type="submit" class="place-btn" [disabled]="placing"
+              [label]="'Place order · Rs ' + (totals.total | number)"></button>
+      <a routerLink="/cart" class="back-link">Back to cart</a>
+    </aside>
+  </form>
+</div>

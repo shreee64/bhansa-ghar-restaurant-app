@@ -1,0 +1,41 @@
+<article class="card">
+  <!-- photo opens the dish page -->
+  <a class="photo" [routerLink]="['/menu', food.id]" [attr.aria-label]="'View ' + food.name">
+    <app-food-image [src]="food.image" [alt]="food.name" [category]="food.category"></app-food-image>
+
+    <!-- veg or non veg mark on the photo corner -->
+    <span *ngIf="!hasOptions" class="diet-badge" [title]="food.veg ? 'Vegetarian' : 'Non-veg'">
+      <span class="diet-dot" [class.nonveg]="!food.veg"></span>
+    </span>
+  </a>
+
+  <div class="info">
+    <a class="name" [routerLink]="['/menu', food.id]">{{ food.name }}</a>
+    <p class="desc">{{ food.description }}</p>
+
+    <div class="meta">
+      <span class="rating"><i class="pi pi-star-fill"></i> {{ food.rating }}</span>
+      <span *ngIf="food.spicy > 0" class="spice" [attr.aria-label]="'Spice level ' + food.spicy + ' out of 3'">
+        <span *ngFor="let n of [1, 2, 3]" class="spice-dot" [class.on]="n <= food.spicy"></span>
+      </span>
+    </div>
+
+    <p class="price"><span *ngIf="hasOptions" class="from">From </span>Rs {{ displayPrice | number }}</p>
+
+    <!-- Add button, or the quantity buttons once it is in the cart -->
+    <div class="action">
+      <!-- dishes with choices open the dish page -->
+      <a *ngIf="hasOptions; else simpleAction" pButton class="add-btn" label="Choose" icon="pi pi-list"
+         [routerLink]="['/menu', food.id]" [attr.aria-label]="'Choose type of ' + food.name"></a>
+
+      <ng-template #simpleAction>
+        <ng-container *ngIf="quantity$ | async as qty; else addButton">
+          <app-quantity-control [value]="qty" [block]="true" (increase)="change(1)" (decrease)="change(-1)"></app-quantity-control>
+        </ng-container>
+        <ng-template #addButton>
+          <button pButton type="button" label="Add" icon="pi pi-plus" class="add-btn" (click)="add()"></button>
+        </ng-template>
+      </ng-template>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,10 @@
+<div class="qty" [class.block]="block">
+  <!-- at quantity 1 the minus turns into a bin, since it removes the item -->
+  <button type="button" (click)="decrease.emit()" aria-label="Decrease quantity">
+    <i class="pi" [ngClass]="value <= 1 ? 'pi-trash' : 'pi-minus'"></i>
+  </button>
+  <span class="qty-number" aria-live="polite">{{ value }}</span>
+  <button type="button" (click)="increase.emit()" aria-label="Increase quantity">
+    <i class="pi pi-plus"></i>
+  </button>
+</div>

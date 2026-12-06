@@ -1,0 +1,7 @@
+<a *ngIf="vm$ | async as vm" [hidden]="!vm.visible" routerLink="/cart" class="cart-bar">
+  <span class="left">
+    <i class="pi pi-shopping-bag"></i>
+    {{ vm.count }} {{ vm.count === 1 ? 'item' : 'items' }}
+  </span>
+  <span class="right">View cart · Rs {{ vm.subtotal | number }}</span>
+</a>

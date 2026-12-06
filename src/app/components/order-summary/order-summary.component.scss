@@ -1,0 +1,32 @@
+.summary {
+  margin: 0;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--muted);
+
+  dt,
+  dd {
+    margin: 0;
+  }
+}
+
+.promo dd,
+.free {
+  color: var(--leaf);
+  font-weight: 600;
+}
+
+// total row, like a printed bill
+.total {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+}

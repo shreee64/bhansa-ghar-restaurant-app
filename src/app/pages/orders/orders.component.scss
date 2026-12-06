@@ -1,0 +1,76 @@
+.order-list {
+  display: grid;
+  gap: 14px;
+}
+
+// yellow strip on the left, like a ticket on the kitchen board
+.order-card {
+  padding: 16px 16px 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--turmeric);
+  border-radius: 6px 12px 12px 6px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.order-id {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #e3f1e6;
+  color: var(--leaf);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.items {
+  margin: 10px 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.view-link {
+  color: var(--brick);
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .order-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

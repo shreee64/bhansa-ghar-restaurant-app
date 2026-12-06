@@ -1,0 +1,184 @@
+.hero {
+  position: relative;
+  background: #3a110a;
+  color: #fff;
+  overflow: hidden;
+}
+
+// photo behind everything, dark red overlay so the text is readable
+.hero-photo {
+  position: absolute;
+  inset: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(58, 17, 10, 0.94) 25%, rgba(58, 17, 10, 0.5));
+  }
+}
+
+.hero-inner {
+  position: relative;
+  padding-top: 36px;
+  padding-bottom: 44px;
+  min-height: 300px;
+}
+
+.hero-text {
+  position: relative; // sits above the mandala
+  z-index: 1;
+  max-width: 520px;
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 2.3rem;
+    line-height: 1.05;
+    color: #fff;
+  }
+
+  p {
+    margin: 0 0 24px;
+    color: #f1dfc9;
+    max-width: 38ch;
+  }
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 10px;
+  background: var(--turmeric);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  // hard shadow so it looks pressable
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s, box-shadow 0.1s;
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+.mandala {
+  position: absolute;
+  right: -130px;
+  bottom: -120px;
+  width: 300px;
+  opacity: 0.3;
+  animation: turn 120s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandala {
+    animation: none;
+  }
+}
+
+// opening hours and delivery info in a small ticket box
+.info-strip {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 8px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+
+  i {
+    color: var(--brick);
+    margin-right: 6px;
+  }
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.see-all {
+  color: var(--brick);
+  font-weight: 600;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.category {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.15s;
+
+  // dark fade so the white name shows on any photo
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%, rgba(58, 17, 10, 0.88));
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: rotate(-2deg) scale(1.03);
+    }
+  }
+}
+
+.cat-name {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .hero-inner {
+    padding-top: 64px;
+    padding-bottom: 68px;
+    min-height: 380px;
+  }
+
+  .hero-text h1 {
+    font-size: 3.4rem;
+  }
+
+  .mandala {
+    width: 460px;
+    right: 0;
+    bottom: -140px;
+    opacity: 0.6;
+  }
+
+  .info-strip {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+}

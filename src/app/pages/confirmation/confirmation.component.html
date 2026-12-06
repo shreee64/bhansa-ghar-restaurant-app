@@ -1,0 +1,52 @@
+<div class="container narrow">
+  <div class="done">
+    <span class="check"><i class="pi pi-check"></i></span>
+    <h1>Thank you, {{ order.customer.name.split(' ')[0] }}!</h1>
+    <p>Your order is confirmed and the kitchen has it.</p>
+    <p class="order-id">Order number <strong>{{ order.id }}</strong></p>
+  </div>
+
+  <!-- progress, guessed from the time since there is no real kitchen -->
+  <ol class="steps" aria-label="Order progress">
+    <li *ngFor="let step of steps; let i = index" [class.done]="i < currentStep" [class.current]="i === currentStep">
+      <span class="dot"><i *ngIf="i < currentStep" class="pi pi-check"></i></span>
+      <span class="step-name">{{ step }}</span>
+    </li>
+  </ol>
+
+  <section class="card">
+    <div class="eta">
+      <i class="pi" [ngClass]="order.type === 'delivery' ? 'pi-truck' : 'pi-map-marker'"></i>
+      <div *ngIf="order.type === 'delivery'">
+        <strong>Delivery: {{ order.slot }}</strong>
+        <span>{{ order.customer.address }}, {{ order.customer.area }}, {{ order.customer.city }}</span>
+      </div>
+      <div *ngIf="order.type === 'pickup'">
+        <strong>Pickup: {{ order.slot }}</strong>
+        <span>Bhansa Ghar, Thamel, Kathmandu</span>
+      </div>
+    </div>
+
+    <p class="contact">We will call {{ order.customer.phone }} if we need anything.</p>
+    <p class="contact" *ngIf="order.customer.notes">Your note: "{{ order.customer.notes }}"</p>
+
+    <ul class="items">
+      <li *ngFor="let item of order.items">
+        <span>
+          {{ item.quantity }} × {{ item.food.name }}
+          <small class="item-note" *ngIf="item.note">Note: {{ item.note }}</small>
+        </span>
+        <span>Rs {{ item.food.price * item.quantity | number }}</span>
+      </li>
+    </ul>
+
+    <app-order-summary [subtotal]="order.subtotal" [discount]="order.discount" [promo]="order.promo"
+                       [vat]="order.vat" [deliveryFee]="order.deliveryFee" [total]="order.total"></app-order-summary>
+    <p class="pay-note">Payment: {{ order.payment }}. Total Rs {{ order.total | number }}.</p>
+  </section>
+
+  <div class="actions">
+    <a routerLink="/menu" pButton label="Order something else"></a>
+    <a routerLink="/orders" class="home-link">See all my orders</a>
+  </div>
+</div>

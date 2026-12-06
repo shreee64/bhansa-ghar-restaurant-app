@@ -1,0 +1,45 @@
+<div class="container">
+  <h1 class="page-title">Our menu</h1>
+
+  <span class="p-input-icon-left search">
+    <i class="pi pi-search"></i>
+    <input type="search" pInputText [(ngModel)]="searchText" placeholder="Search momo, chiya, sekuwa..."
+           aria-label="Search the menu" />
+  </span>
+
+  <!-- category chips, they scroll sideways on a phone -->
+  <nav class="chips" aria-label="Categories">
+    <a class="chip" routerLink="/menu" [class.active]="selectedCategory === 'all'">All</a>
+    <a *ngFor="let c of categories" class="chip" routerLink="/menu" [queryParams]="{ category: c.id }"
+       [class.active]="selectedCategory === c.id">
+      {{ c.name }}
+    </a>
+  </nav>
+
+  <!-- loading -->
+  <div *ngIf="loading" class="food-grid">
+    <p-skeleton *ngFor="let p of placeholders" height="270px" borderRadius="16px"></p-skeleton>
+  </div>
+
+  <!-- the json file did not load -->
+  <div *ngIf="error" class="empty">
+    <span class="empty-icon"><i class="pi pi-exclamation-circle"></i></span>
+    <h2>We could not load the menu</h2>
+    <p>Check your internet and refresh the page.</p>
+  </div>
+
+  <ng-container *ngIf="!loading && !error">
+    <p class="result-count">{{ filteredItems.length }} {{ filteredItems.length === 1 ? 'item' : 'items' }}</p>
+
+    <div class="food-grid">
+      <app-food-card *ngFor="let food of filteredItems; trackBy: trackById" [food]="food"></app-food-card>
+    </div>
+
+    <div *ngIf="filteredItems.length === 0" class="empty">
+      <span class="empty-icon"><i class="pi pi-search"></i></span>
+      <h2>Nothing found</h2>
+      <p>Try a different word or show all categories.</p>
+      <button pButton type="button" label="Clear search" (click)="clearFilters()"></button>
+    </div>
+  </ng-container>
+</div>

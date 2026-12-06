@@ -1,0 +1,15 @@
+<img
+  *ngIf="!failed"
+  [src]="src"
+  [alt]="alt"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+  (error)="onImageError()"
+/>
+
+<div
+  *ngIf="failed && showFallback"
+  class="photo-fallback tint-{{ category }}"
+  role="img"
+  [attr.aria-label]="alt"
+></div>

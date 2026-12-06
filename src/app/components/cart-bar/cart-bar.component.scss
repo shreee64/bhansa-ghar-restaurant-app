@@ -1,0 +1,42 @@
+.cart-bar {
+  position: fixed;
+  z-index: 55;
+  left: 12px;
+  right: 12px;
+  // just above the bottom nav (56px) on phones
+  bottom: calc(68px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  min-height: 52px;
+  border-radius: 12px;
+  // red so it doesn't blend with the yellow Add buttons
+  background: var(--brick);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(80, 20, 10, 0.35);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.left i {
+  margin-right: 6px;
+}
+
+.right {
+  color: #ffe2a3;
+}
+
+@media (min-width: 768px) {
+  .cart-bar {
+    left: 50%;
+    right: auto;
+    width: 440px;
+    margin-left: -220px;
+    bottom: 24px;
+  }
+}

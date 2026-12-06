@@ -1,0 +1,61 @@
+<div class="container" *ngIf="vm$ | async as vm">
+  <div class="title-row">
+    <h1 class="page-title">Your cart</h1>
+    <button *ngIf="vm.items.length > 0" type="button" class="clear-btn" (click)="clearCart()">Clear cart</button>
+  </div>
+
+  <!-- empty cart -->
+  <div *ngIf="vm.items.length === 0" class="empty">
+    <span class="empty-icon"><i class="pi pi-shopping-bag"></i></span>
+    <h2>Your cart is empty</h2>
+    <p>Add some momo or a dal bhat set and it will show up here.</p>
+    <a routerLink="/menu" pButton label="Browse the menu"></a>
+  </div>
+
+  <div *ngIf="vm.items.length > 0" class="cart-layout">
+    <ul class="cart-list">
+      <li *ngFor="let item of vm.items; trackBy: trackById" class="row">
+        <a [routerLink]="['/menu', item.food.id]" class="mini-photo" [attr.aria-label]="'View ' + item.food.name">
+          <app-food-image [src]="item.food.image" [alt]="item.food.name" [category]="item.food.category"></app-food-image>
+        </a>
+
+        <div class="row-info">
+          <a [routerLink]="['/menu', item.food.id]" class="row-name">{{ item.food.name }}</a>
+          <span class="row-price">Rs {{ item.food.price | number }}</span>
+          <span class="row-note" *ngIf="item.note">Note: {{ item.note }}</span>
+          <div class="row-controls">
+            <app-quantity-control [value]="item.quantity" (increase)="change(item, 1)" (decrease)="change(item, -1)"></app-quantity-control>
+            <button type="button" class="remove" (click)="remove(item)" [attr.aria-label]="'Remove ' + item.food.name">
+              Remove
+            </button>
+          </div>
+        </div>
+
+        <strong class="line-total">Rs {{ item.food.price * item.quantity | number }}</strong>
+      </li>
+    </ul>
+
+    <aside class="summary-box">
+      <h2>Order summary</h2>
+
+      <!-- promo code -->
+      <div class="promo-box">
+        <div *ngIf="vm.promo" class="promo-applied">
+          <span><i class="pi pi-tag"></i> {{ vm.promo }} applied: {{ vm.promoLabel }}</span>
+          <button type="button" class="remove" (click)="removePromo()">Remove</button>
+        </div>
+
+        <form *ngIf="!vm.promo" class="promo-form" (ngSubmit)="applyPromo()">
+          <input type="text" pInputText name="promo" [(ngModel)]="promoText" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" />
+          <button pButton type="submit" label="Apply" class="p-button-outlined"></button>
+        </form>
+        <small class="error" *ngIf="promoError && !vm.promo">{{ promoError }}</small>
+        <small class="hint" *ngIf="!vm.promo && !promoError">Try WELCOME10 or FREESHIP.</small>
+      </div>
+
+      <app-order-summary [subtotal]="vm.subtotal" [discount]="vm.discount" [promo]="vm.promo" [vat]="vm.vat" [deliveryFee]="null" [total]="vm.total"></app-order-summary>
+      <a routerLink="/checkout" pButton class="checkout-btn" label="Go to checkout"></a>
+      <a routerLink="/menu" class="more">Add more items</a>
+    </aside>
+  </div>
+</div>

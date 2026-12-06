@@ -1,0 +1,67 @@
+.search {
+  display: block;
+  margin-bottom: 14px;
+
+  input {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin: 0 -16px 8px; // reaches the screen edge on phones
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.chip {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+
+  &.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+}
+
+.result-count {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .search {
+    max-width: 420px;
+  }
+
+  .chips {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}

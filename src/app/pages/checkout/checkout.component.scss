@@ -1,0 +1,186 @@
+.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+  }
+}
+
+// numbers the form sections, the address one only counts when it shows
+.form-side {
+  counter-reset: step;
+
+  .block h2::before {
+    counter-increment: step;
+    content: counter(step);
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    vertical-align: 2px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  input {
+    min-height: 48px; // easy to tap
+    width: 100%;
+  }
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--brick);
+}
+
+textarea {
+  width: 100%;
+}
+
+.spaced {
+  margin: 16px 0 0;
+}
+
+// payment options as tappable rows
+.pay-list {
+  display: grid;
+  gap: 10px;
+}
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 56px;
+
+  &:hover {
+    border-color: #cdbd9c;
+  }
+
+  &.selected {
+    border-color: var(--ink);
+    background: #fbf0d6;
+  }
+}
+
+.pay-text {
+  display: flex;
+  flex-direction: column;
+
+  small {
+    color: var(--muted);
+  }
+}
+
+.save-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.item-note {
+  display: block;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.promo-line {
+  margin: 0 0 8px;
+  color: var(--leaf);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+
+  i {
+    color: var(--brick);
+    margin-right: 6px;
+  }
+}
+
+// review box is the bill, red top line like the cart
+.review {
+  border-top: 6px solid var(--brick);
+  border-radius: 4px 4px 12px 12px;
+}
+
+.review-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0 0 10px;
+  border-bottom: 2px dashed var(--line);
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 0.95rem;
+  }
+}
+
+.place-btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 16px;
+  font-size: 1.05rem;
+  justify-content: center;
+}
+
+.back-link {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  color: var(--brick);
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .review {
+    position: sticky;
+    top: 84px;
+  }
+}

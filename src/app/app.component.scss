@@ -1,0 +1,17 @@
+// room at the bottom so the fixed bars don't cover the last items
+.page {
+  min-height: calc(100vh - 68px);
+  padding-bottom: 150px;
+
+  // less space when there is no tab bar
+  &.no-nav {
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page,
+  .page.no-nav {
+    padding-bottom: 100px;
+  }
+}

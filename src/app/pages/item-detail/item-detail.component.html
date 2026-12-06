@@ -1,0 +1,84 @@
+<div class="container">
+  <button type="button" class="back" (click)="goBack()">
+    <i class="pi pi-arrow-left"></i> Back to menu
+  </button>
+
+  <p-skeleton *ngIf="loading" height="320px" borderRadius="20px"></p-skeleton>
+
+  <div *ngIf="!loading && !food" class="empty">
+    <span class="empty-icon"><i class="pi pi-question-circle"></i></span>
+    <h2>We could not find this dish</h2>
+    <a routerLink="/menu" pButton label="Go to the menu"></a>
+  </div>
+
+  <ng-container *ngIf="food">
+    <div class="detail">
+      <div class="big-photo">
+        <app-food-image [src]="photo" [alt]="food.name" [category]="food.category"></app-food-image>
+      </div>
+
+      <div class="detail-info">
+        <h1>{{ food.name }}</h1>
+
+        <div class="tags">
+          <span class="tag"><span class="diet-dot" [class.nonveg]="!isVeg"></span> {{ isVeg ? 'Vegetarian' : 'Non-veg' }}</span>
+          <span class="tag"><i class="pi pi-star-fill star"></i> {{ food.rating }}</span>
+          <span class="tag"><i class="pi pi-clock"></i> {{ food.prepTime }} min</span>
+          <span class="tag" *ngIf="food.spicy > 0">
+            <span class="spice">
+              <span *ngFor="let n of [1, 2, 3]" class="spice-dot" [class.on]="n <= food.spicy"></span>
+            </span>
+            {{ food.spicy === 1 ? 'Mild' : food.spicy === 2 ? 'Medium' : 'Hot' }}
+          </span>
+        </div>
+
+        <p class="description">{{ food.description }}</p>
+
+        <!-- choices (Thukpa, Thakali, Sekuwa): pick one per row, price and photo follow -->
+        <div *ngFor="let group of food.optionGroups; let gi = index" class="options" role="radiogroup" [attr.aria-label]="group.name">
+          <span class="label">{{ group.name }}</span>
+          <div class="option-list">
+            <button *ngFor="let o of group.options" type="button" class="option" role="radio"
+                    [class.selected]="isSelected(gi, o)" [attr.aria-checked]="isSelected(gi, o)"
+                    (click)="selectOption(gi, o)">
+              <span *ngIf="o.veg !== undefined" class="diet-dot" [class.nonveg]="!o.veg"></span>
+              <span class="option-name">{{ o.label }}</span>
+              <small *ngIf="gi === 0">Rs {{ o.price | number }}</small>
+              <small *ngIf="gi > 0 && o.price > 0">+Rs {{ o.price | number }}</small>
+            </button>
+          </div>
+        </div>
+
+        <p class="unit-price">Rs {{ unitPrice | number }} each</p>
+
+        <!-- what is in the dish -->
+        <div class="ingredients">
+          <span class="label">What is in it</span>
+          <ul>
+            <li *ngFor="let ing of food.ingredients">{{ ing }}</li>
+          </ul>
+        </div>
+
+        <!-- special request, it is saved with the dish in the cart -->
+        <label class="note-label" for="note">Special request (optional)</label>
+        <textarea id="note" pInputTextarea rows="2" maxlength="120" [(ngModel)]="note"
+                  placeholder="Less spicy, no onion..."></textarea>
+
+        <div class="buy-row">
+          <app-quantity-control [value]="quantity" (increase)="increase()" (decrease)="decrease()"></app-quantity-control>
+          <button pButton type="button" class="add-btn" (click)="addToCart()"
+                  [label]="'Add to cart · Rs ' + (totalPrice | number)"></button>
+        </div>
+
+        <a routerLink="/cart" class="go-cart">Go to cart</a>
+      </div>
+    </div>
+
+    <section *ngIf="related.length > 0">
+      <h2 class="section-title">You may also like</h2>
+      <div class="food-grid">
+        <app-food-card *ngFor="let r of related" [food]="r"></app-food-card>
+      </div>
+    </section>
+  </ng-container>
+</div>

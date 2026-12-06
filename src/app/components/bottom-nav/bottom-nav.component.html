@@ -1,0 +1,21 @@
+<nav class="bottom-nav" aria-label="Main">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <i class="pi pi-home"></i>
+    <span>Home</span>
+  </a>
+  <a routerLink="/menu" routerLinkActive="active">
+    <i class="pi pi-book"></i>
+    <span>Menu</span>
+  </a>
+  <a routerLink="/orders" routerLinkActive="active">
+    <i class="pi pi-receipt"></i>
+    <span>Orders</span>
+  </a>
+  <a routerLink="/cart" routerLinkActive="active">
+    <span class="icon-wrap">
+      <i class="pi pi-shopping-bag"></i>
+      <span *ngIf="count$ | async as count" class="count">{{ count }}</span>
+    </span>
+    <span>Cart</span>
+  </a>
+</nav>

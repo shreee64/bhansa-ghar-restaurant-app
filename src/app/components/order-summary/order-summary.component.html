@@ -1,0 +1,24 @@
+<dl class="summary">
+  <div class="line">
+    <dt>Subtotal</dt>
+    <dd>Rs {{ subtotal | number }}</dd>
+  </div>
+  <div class="line promo" *ngIf="discount > 0">
+    <dt>Promo {{ promo }}</dt>
+    <dd>- Rs {{ discount | number }}</dd>
+  </div>
+  <div class="line">
+    <dt>VAT (13%)</dt>
+    <dd>Rs {{ vat | number }}</dd>
+  </div>
+  <div class="line">
+    <dt>Delivery</dt>
+    <dd *ngIf="deliveryFee === null">Added at checkout</dd>
+    <dd *ngIf="deliveryFee === 0" class="free">Free</dd>
+    <dd *ngIf="deliveryFee !== null && deliveryFee > 0">Rs {{ deliveryFee | number }}</dd>
+  </div>
+  <div class="line total">
+    <dt>Total</dt>
+    <dd>Rs {{ total | number }}</dd>
+  </div>
+</dl>

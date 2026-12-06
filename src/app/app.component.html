@@ -1,0 +1,11 @@
+<app-navbar></app-navbar>
+
+<main class="page" [class.no-nav]="hideNav">
+  <router-outlet></router-outlet>
+</main>
+
+<app-cart-bar></app-cart-bar>
+<app-bottom-nav *ngIf="!hideNav"></app-bottom-nav>
+
+<!-- popup messages like Added to cart -->
+<p-toast position="top-center"></p-toast>

@@ -1,0 +1,189 @@
+.narrow {
+  max-width: 640px;
+}
+
+// div.done on purpose, the steps below also have a .done class
+div.done {
+  text-align: center;
+  padding: 24px 0 8px;
+
+  h1 {
+    margin: 14px 0 6px;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 4px 0;
+    color: var(--muted);
+  }
+}
+
+.check {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #fff;
+  font-size: 2rem;
+  // ring so the circle isn't so flat
+  box-shadow: 0 0 0 6px #d6ebdb;
+}
+
+.order-id strong {
+  color: var(--brick);
+  letter-spacing: 0.05em;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    // the line between the dots
+    position: relative;
+
+    &:not(:first-child)::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      right: 50%;
+      width: 100%;
+      height: 3px;
+      background: var(--line);
+      z-index: 0;
+    }
+
+    &.done::before,
+    &.current::before {
+      background: var(--leaf);
+    }
+
+    &.current {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--line);
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+.done .dot {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+
+.current .dot {
+  border-color: var(--leaf);
+}
+
+.item-note {
+  display: block;
+  color: var(--muted);
+  font-style: italic;
+}
+
+// like the paper bill at the table
+.card {
+  margin-top: 22px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--brick);
+  border-radius: 4px 4px 12px 12px;
+}
+
+.eta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+
+  i {
+    font-size: 1.6rem;
+    color: var(--brick);
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+.contact {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.items {
+  list-style: none;
+  margin: 14px 0 10px;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+  }
+}
+
+.pay-note {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f8ebcb;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 8px;
+
+  a[pButton] {
+    width: 100%;
+    min-height: 52px;
+    justify-content: center;
+    text-decoration: none;
+  }
+}
+
+.home-link {
+  color: var(--brick);
+  font-weight: 600;
+}

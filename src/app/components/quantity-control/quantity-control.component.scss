@@ -1,0 +1,36 @@
+.qty {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+// full width version for the food cards
+.block {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+button {
+  width: 36px;
+  height: 36px; // thumb size
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.qty-number {
+  min-width: 28px;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+}

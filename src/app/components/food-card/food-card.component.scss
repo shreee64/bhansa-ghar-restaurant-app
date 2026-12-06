@@ -1,0 +1,111 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  // flat shadow, like a paper card on a table
+  box-shadow: 0 3px 0 var(--line);
+  overflow: hidden; // photo gets the rounded corners too
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+// lift only with a mouse, on phones it sticks after a tap
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 var(--line);
+  }
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+
+.diet-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.diet-dot {
+  margin: 0; // global style adds one, not needed here
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.desc {
+  margin: 4px 0 8px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+  // 2 lines max so the cards stay the same height
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.rating {
+  font-weight: 600;
+
+  i {
+    color: var(--turmeric);
+    font-size: 0.75rem;
+  }
+}
+
+.price {
+  margin: 8px 0 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--brick);
+}
+
+// pushes the button down so they line up in a row
+.action {
+  margin-top: auto;
+}
+
+.add-btn {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+}
+
+.from {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

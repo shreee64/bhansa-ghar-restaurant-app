@@ -1,0 +1,32 @@
+<div class="container">
+  <h1 class="page-title">My orders</h1>
+
+  <div *ngIf="orders.length === 0" class="empty">
+    <span class="empty-icon"><i class="pi pi-receipt"></i></span>
+    <h2>No orders yet</h2>
+    <p>When you place an order it will show up here.</p>
+    <a routerLink="/menu" pButton label="Browse the menu"></a>
+  </div>
+
+  <div class="order-list">
+    <article *ngFor="let order of orders" class="order-card">
+      <header>
+        <div>
+          <strong class="order-id">{{ order.id }}</strong>
+          <span class="date">{{ order.date | date: 'd MMM y, h:mm a' }}</span>
+        </div>
+        <span class="status">{{ statusText(order) }}</span>
+      </header>
+
+      <p class="items">{{ itemsText(order) }}</p>
+
+      <footer>
+        <span class="total">Rs {{ order.total | number }} · {{ order.type === 'delivery' ? 'Delivery' : 'Pickup' }}</span>
+        <span class="buttons">
+          <a [routerLink]="['/order', order.id]" class="view-link">View</a>
+          <button pButton type="button" label="Order again" class="p-button-sm" (click)="orderAgain(order)"></button>
+        </span>
+      </footer>
+    </article>
+  </div>
+</div>
