@@ -2,7 +2,7 @@
 
 A mobile-first food ordering web app for a restaurant in Kathmandu, Nepal. Made with **Angular 15** and **PrimeNG 15**, and it works as a **PWA** (you can install it on your phone). There is no backend: the menu comes from a JSON file, and the cart and orders are saved in the browser with LocalStorage.
 
-Live app: _add your Netlify link here_
+Live app: https://bhansa-ghar-restaurant-app.netlify.app/
 
 ## What you can do in the app
 
